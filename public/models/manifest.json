@@ -44,8 +44,8 @@
   },
   "runtime": {
     "file": "vessels.glb",
-    "bytes": 2419320,
-    "sha256": "d2dd99113eda9ccf39d8a9bff7d6c9d07252867cabdcaf7bc1c3454a2883701d"
+    "bytes": 890204,
+    "sha256": "dbee8f620f2da5a860a14d1f4f9d9c2e3a1052085f890b02c6864880fb2c9caf"
   },
   "structures": [
     {

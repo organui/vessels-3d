@@ -1,11 +1,12 @@
 import { mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { Document, NodeIO } from '@gltf-transform/core'
+import { Document } from '@gltf-transform/core'
 import { simplify, weld } from '@gltf-transform/functions'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { BufferGeometry, Float32BufferAttribute, Color } from 'three'
 import inputs from './model-inputs.json'
 import { structures, type Point } from '../src/anatomy'
+import { compress, modelIO } from './compress-model'
 
 const sha = (data: Uint8Array) => createHash('sha256').update(data).digest('hex')
 await mkdir('.asset-cache/objs', { recursive: true })
@@ -223,7 +224,7 @@ const runtimeTriangles = Object.fromEntries(
     .listNodes()
     .map((n) => [n.getName(), n.getMesh()!.listPrimitives()[0].getIndices()!.getCount() / 3]),
 )
-const runtime = await new NodeIO().writeBinary(doc)
+const runtime = await (await modelIO()).writeBinary(await compress(doc))
 await Bun.write('public/models/vessels.glb', runtime)
 const manifest = {
   dataset: 'BodyParts3D / Anatomography',
